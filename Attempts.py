@@ -24,7 +24,7 @@ while point != 8:
         menu_output()
         point = int(input(f"{note}Укажите пункт меню: "))
         note = ""
-        if point < 0 or point > 8:
+        if point < 0 or point > 8:                              #fdgdfga
             os.system('cls')
             note = "(Указан несуществующий пункт меню) "
             #break
