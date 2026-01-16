@@ -47,12 +47,30 @@ def show_all_contacts(file_title):
             print(i["id"], ") ", i["name"], " - ", i["phone"], "; ", i["comment"])
 
 
-def add_contact(file_title):
+def add_contact(file_title, content):
     os.system('cls')
     menu_output()
     name_contact = input("Введите имя контакта: ")
 
+    i = 0
+    while i == 0:
+        try:
+            number_contact = int(input("\nВведите номер контакта: "))
+            i = 1
+        except ValueError:
+            print("!Введён некореектный формат номера")
+
+    comment_contact = input("\nВведите комментарий: ")
+
+    new_contact = {"id": int(len(content)) + 1, "name": name_contact, "phone": number_contact, "comment": comment_contact}
+
     with open(file_title, 'a', encoding='utf-8') as file:
+        data = json.load(file)
+
+    data.append(new_contact)
+
+    with open(file_title, 'w', encoding='utf-8') as file:
+        json.dump(data, file, ensure_ascii=False, indent=4)
 
 
 point = 1
@@ -82,6 +100,8 @@ while point != 8:
         elif point == 3:
             show_all_contacts(file_name)
             input("\nДля возврата в меню, нажните Enter")
+        elif point == 4:
+            add_contact(file_name, content)
 
 
 
