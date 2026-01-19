@@ -64,7 +64,7 @@ def add_contact(file_title, content):
 
     new_contact = {"id": int(len(content)) + 1, "name": name_contact, "phone": number_contact, "comment": comment_contact}
 
-    with open(file_title, 'a', encoding='utf-8') as file:
+    with open(file_title, 'r', encoding='utf-8') as file:
         data = json.load(file)
 
     data.append(new_contact)
