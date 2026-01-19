@@ -1,6 +1,7 @@
 import os
 import json
 
+
 content = []
 data_len = 0
 
@@ -44,6 +45,7 @@ def file_save(file_title, new_data):
 def show_all_contacts(file_title):
     with open(file_title, 'r', encoding='utf-8') as file:
         data = json.load(file)
+        os.system('cls')
         for i in data:
             print(i["id"], ") ", i["name"], " - ", i["phone"], "; ", i["comment"])
 
@@ -76,6 +78,29 @@ def add_contact(file_title, data_len):
         return data, data_len
 
 
+def find_contact(file_title):
+    os.system('cls')
+    menu_output()
+    result = []
+
+    with open(file_title, 'r', encoding='utf-8') as file:
+        data = json.load(file)
+        counter = 0
+        us_request = input("Введите ФИО, номер телефона или ключевое слово: ")
+        for i in data:
+            if us_request.lower() in str(i).lower():
+                result.append(i)
+                counter += 1
+
+    if counter == 0:
+        os.system('cls')
+        print("Ничего не найдено")
+    else:
+        os.system('cls')
+        for i in result:
+            print(i["id"], ") ", i["name"], " - ", i["phone"], "; ", i["comment"])
+
+
 point = 1
 note = ""
 
@@ -106,6 +131,10 @@ while point != 8:
         elif point == 4:
             content, data_len = add_contact(file_name, data_len)
             note = "Контакт успешно добавлен\n"
+        elif point == 5:
+            find_contact(file_name)
+            input("\nДля возврата в меню, нажните Enter")
+
 
 
 
