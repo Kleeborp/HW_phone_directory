@@ -2,6 +2,7 @@ import os
 import json
 
 content = []
+data_len = 0
 
 
 def menu_output():
@@ -29,7 +30,7 @@ def file_open():
             with open(title, "r", encoding='utf-8') as file:
                 data = json.load(file)
                 print("Файл успешно открыт, контактов в списке: ", len(data))
-                return title, data
+                return title, data, len(data)
 
         else:
             print("Неверное имя файла")
@@ -47,7 +48,7 @@ def show_all_contacts(file_title):
             print(i["id"], ") ", i["name"], " - ", i["phone"], "; ", i["comment"])
 
 
-def add_contact(file_title, content):
+def add_contact(file_title, data_len):
     os.system('cls')
     menu_output()
     name_contact = input("Введите имя контакта: ")
@@ -58,11 +59,12 @@ def add_contact(file_title, content):
             number_contact = int(input("\nВведите номер контакта: "))
             i = 1
         except ValueError:
-            print("!Введён некореектный формат номера")
+            print("!Введён некорректный формат номера")
 
     comment_contact = input("\nВведите комментарий: ")
 
-    new_contact = {"id": int(len(content)) + 1, "name": name_contact, "phone": number_contact, "comment": comment_contact}
+    new_contact = {"id": int(data_len) + 1, "name": name_contact, "phone": number_contact, "comment": comment_contact}
+    data_len += 1
 
     with open(file_title, 'r', encoding='utf-8') as file:
         data = json.load(file)
@@ -71,7 +73,7 @@ def add_contact(file_title, content):
 
     with open(file_title, 'w', encoding='utf-8') as file:
         json.dump(data, file, ensure_ascii=False, indent=4)
-        return file_title, data
+        return data, data_len
 
 
 point = 1
@@ -91,7 +93,7 @@ while point != 8:
             os.system('cls')
             print("Всего хорошего")
         elif point == 1:
-            file_name, content = file_open()  # file_name, content - переменные, которые хранят в себе название файла и словарь из файла json
+            file_name, content, data_len = file_open()  # file_name, content - переменные, которые хранят в себе название файла и словарь из файла json
             note = f"Файл успешно открыт, контактов в списке: {len(content)}\n"
         elif content == []:
             note = "!Сначала необходимо открыть файл\n"
@@ -102,7 +104,7 @@ while point != 8:
             show_all_contacts(file_name)
             input("\nДля возврата в меню, нажните Enter")
         elif point == 4:
-            file_name, content = add_contact(file_name, content)
+            content, data_len = add_contact(file_name, data_len)
             note = "Контакт успешно добавлен\n"
 
 
