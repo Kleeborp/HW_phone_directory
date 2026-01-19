@@ -71,6 +71,7 @@ def add_contact(file_title, content):
 
     with open(file_title, 'w', encoding='utf-8') as file:
         json.dump(data, file, ensure_ascii=False, indent=4)
+        return file_title, data
 
 
 point = 1
@@ -101,7 +102,8 @@ while point != 8:
             show_all_contacts(file_name)
             input("\nДля возврата в меню, нажните Enter")
         elif point == 4:
-            add_contact(file_name, content)
+            file_name, content = add_contact(file_name, content)
+            note = "Контакт успешно добавлен\n"
 
 
 
