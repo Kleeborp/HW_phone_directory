@@ -1,6 +1,6 @@
 import os
 import json
-#тест git
+
 
 content = []
 data_len = 0
@@ -42,12 +42,12 @@ def file_save(file_title, new_data):
         json.dump(new_data, file, ensure_ascii=False, indent=4)
 
 
-def show_all_contacts(file_title):
-    with open(file_title, 'r', encoding='utf-8') as file:
-        data = json.load(file)
-        os.system('cls')
-        for i in data:
-            print(i["id"], ") ", i["name"], " - ", i["phone"], "; ", i["comment"])
+def show_all_contacts(data):
+    # with open(file_title, 'r', encoding='utf-8') as file:
+    #     data = json.load(file)
+    os.system('cls')
+    for i in data:
+        print(i["id"], ") ", i["name"], " - ", i["phone"], "; ", i["comment"])
 
 
 def add_contact(file_title, data_len):
@@ -73,24 +73,24 @@ def add_contact(file_title, data_len):
 
     data.append(new_contact)
 
-    with open(file_title, 'w', encoding='utf-8') as file:
-        json.dump(data, file, ensure_ascii=False, indent=4)
-        return data, data_len
+    # with open(file_title, 'w', encoding='utf-8') as file:
+    #     json.dump(data, file, ensure_ascii=False, indent=4)
+    return data, data_len
 
 
-def find_contact(file_title):
+def find_contact(data):
     os.system('cls')
     menu_output()
     result = []
 
-    with open(file_title, 'r', encoding='utf-8') as file:
-        data = json.load(file)
-        counter = 0
-        us_request = input("Введите ФИО, номер телефона или ключевое слово: ")
-        for i in data:
-            if us_request.lower() in str(i).lower():
-                result.append(i)
-                counter += 1
+    # with open(file_title, 'r', encoding='utf-8') as file:
+    #     data = json.load(file)
+    counter = 0
+    user_request = input("Введите ФИО, номер телефона или ключевое слово: ")
+    for i in data:
+        if user_request.lower() in str(i).lower():
+            result.append(i)
+            counter += 1
 
     if counter == 0:
         os.system('cls')
@@ -126,13 +126,13 @@ while point != 8:
             file_save(file_name, content)
             note = "!Файл сохранён\n"
         elif point == 3:
-            show_all_contacts(file_name)
+            show_all_contacts(content)
             input("\nДля возврата в меню, нажните Enter")
         elif point == 4:
             content, data_len = add_contact(file_name, data_len)
             note = "Контакт успешно добавлен\n"
         elif point == 5:
-            find_contact(file_name)
+            find_contact(content)
             input("\nДля возврата в меню, нажните Enter")
 
 
