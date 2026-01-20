@@ -100,6 +100,45 @@ def find_contact(data):
         for i in result:
             print(i["id"], ") ", i["name"], " - ", i["phone"], "; ", i["comment"])
 
+def edit_contact(data):
+    os.system('cls')
+    menu_output()
+
+    k = 0
+    while k == 0:
+        try:
+            user_request_id = int(input("Введите ID контакта, который хотите изменить: "))
+            for i in data:
+                if user_request_id == i["id"]:
+                    k = 1
+                    break
+            print("Запрошенный ID не найден") if k == 0 else print("")
+        except ValueError:
+            print("!Введён некорректный формат ID")
+    user_request_name = input("Введите новое имя или нажмите Enter, чтобы пропустить: ")
+
+    i = 0
+    while i == 0:
+        user_request_numb = input("Введите новый номер или нажмите Enter, чтобы пропустить: ")
+        if user_request_numb == "":
+            break
+        else:
+            try:
+                int(user_request_numb)
+                i = 1
+            except ValueError:
+                print("!Введён некорректный формат номера")
+
+    user_request_comment = input("Введите новый комментарий или нажмите Enter, чтобы пропустить: ")
+
+    for i in data:
+        if user_request_id == (i["id"]):
+            i["name"] = user_request_name if user_request_name != "" else i["name"]
+            i["phone"] = user_request_numb if user_request_numb != "" else i["phone"]
+            i["comment"] = user_request_comment if user_request_comment != "" else i["comment"]
+            break
+
+    return data
 
 point = 1
 note = ""
@@ -134,6 +173,9 @@ while point != 8:
         elif point == 5:
             find_contact(content)
             input("\nДля возврата в меню, нажните Enter")
+        elif point == 6:
+            content = edit_contact(content)
+            note = "Контакт успешно изменён\n"
 
 
 
