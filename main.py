@@ -20,6 +20,19 @@ def menu_output():
 8. Выход""")
 
 
+def check_id(data):
+    k = 0
+    while k == 0:
+        try:
+            user_request_id = int(input("Введите ID контакта, который хотите изменить: "))
+            for i in data:
+                if user_request_id == i["id"]:
+                    k = 1
+                    return user_request_id
+            print("Запрошенный ID не найден") if k == 0 else print("")
+        except ValueError:
+            print("!Введён некорректный формат ID")
+
 def file_open():
     check = 0
     while check == 0:  # while нужен для того, чтобы не крашить программу, при указании неверного файла
@@ -104,17 +117,8 @@ def edit_contact(data):
     os.system('cls')
     menu_output()
 
-    k = 0
-    while k == 0:
-        try:
-            user_request_id = int(input("Введите ID контакта, который хотите изменить: "))
-            for i in data:
-                if user_request_id == i["id"]:
-                    k = 1
-                    break
-            print("Запрошенный ID не найден") if k == 0 else print("")
-        except ValueError:
-            print("!Введён некорректный формат ID")
+    id_numb = check_id(data)
+
     user_request_name = input("Введите новое имя или нажмите Enter, чтобы пропустить: ")
 
     i = 0
@@ -132,13 +136,24 @@ def edit_contact(data):
     user_request_comment = input("Введите новый комментарий или нажмите Enter, чтобы пропустить: ")
 
     for i in data:
-        if user_request_id == (i["id"]):
+        if id_numb == (i["id"]):
             i["name"] = user_request_name if user_request_name != "" else i["name"]
             i["phone"] = user_request_numb if user_request_numb != "" else i["phone"]
             i["comment"] = user_request_comment if user_request_comment != "" else i["comment"]
             break
 
     return data
+
+def del_contact(data):
+    os.system('cls')
+    menu_output()
+
+    id_numb = check_id(data)
+
+    for i in data:
+        if id_numb == (i["id"]):
+            data.remove(i)
+            return data
 
 point = 1
 note = ""
@@ -176,6 +191,10 @@ while point != 8:
         elif point == 6:
             content = edit_contact(content)
             note = "Контакт успешно изменён\n"
+        else:
+            content = del_contact(content)
+            note = "Контакт удалён\n"
+
 
 
 
