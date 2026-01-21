@@ -56,8 +56,6 @@ def file_save(file_title, new_data):
 
 
 def show_all_contacts(data):
-    # with open(file_title, 'r', encoding='utf-8') as file:
-    #     data = json.load(file)
     os.system('cls')
     for i in data:
         print(i["id"], ") ", i["name"], " - ", i["phone"], "; ", i["comment"])
@@ -86,8 +84,6 @@ def add_contact(file_title, data_len):
 
     data.append(new_contact)
 
-    # with open(file_title, 'w', encoding='utf-8') as file:
-    #     json.dump(data, file, ensure_ascii=False, indent=4)
     return data, data_len
 
 
@@ -96,8 +92,6 @@ def find_contact(data):
     menu_output()
     result = []
 
-    # with open(file_title, 'r', encoding='utf-8') as file:
-    #     data = json.load(file)
     counter = 0
     user_request = input("Введите ФИО, номер телефона или ключевое слово: ")
     for i in data:
@@ -158,6 +152,7 @@ def del_contact(data):
 point = 1
 note = ""
 
+check_changes = 0
 while point != 8:
     try:  # Конструкция try-except введена для проверки на введение float значений
         os.system('cls')
@@ -169,8 +164,25 @@ while point != 8:
             note = "!Указан несуществующий пункт меню\n"
             # break
         elif point == 8:
-            os.system('cls')
-            print("Всего хорошего")
+            while True:
+                os.system('cls')
+                if check_changes == 0:
+                    os.system('cls')
+                    print("Всего хорошего")
+                    break
+                user_answer = input("Сохранить изменения? (y/n): ")
+                if user_answer.lower() == "y":
+                    file_save(file_name, content)
+                    os.system('cls')
+                    print("Файл сохранён!")
+                    print("Всего хорошего")
+                    break
+                elif user_answer.lower() == "n":
+                    os.system('cls')
+                    print("Всего хорошего")
+                    break
+
+
         elif point == 1:
             file_name, content, data_len = file_open()  # file_name, content - переменные, которые хранят в себе название файла и словарь из файла json
             note = f"Файл успешно открыт, контактов в списке: {len(content)}\n"
@@ -185,15 +197,18 @@ while point != 8:
         elif point == 4:
             content, data_len = add_contact(file_name, data_len)
             note = "Контакт успешно добавлен\n"
+            check_changes = 1
         elif point == 5:
             find_contact(content)
             input("\nДля возврата в меню, нажните Enter")
         elif point == 6:
             content = edit_contact(content)
             note = "Контакт успешно изменён\n"
+            check_changes = 1
         else:
             content = del_contact(content)
             note = "Контакт удалён\n"
+            check_changes = 1
 
 
 
