@@ -159,6 +159,7 @@ while point != 8:
         menu_output()
         point = int(input(f"{note}Укажите пункт меню: "))
         note = ""
+
         if point < 0 or point > 8:
             os.system('cls')
             note = "!Указан несуществующий пункт меню\n"
@@ -181,7 +182,6 @@ while point != 8:
                     os.system('cls')
                     print("Всего хорошего")
                     break
-
 
         elif point == 1:
             file_name, content, data_len = file_open()  # file_name, content - переменные, которые хранят в себе название файла и словарь из файла json
@@ -209,10 +209,6 @@ while point != 8:
             content = del_contact(content)
             note = "Контакт удалён\n"
             check_changes = 1
-
-
-
-
 
     except ValueError:
         note = "(Введено некорректное значение) "
