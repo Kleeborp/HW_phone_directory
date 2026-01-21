@@ -35,10 +35,11 @@ def check_id(data):
 
 def file_open():
     check = 0
+    note = ""
     while check == 0:  # while нужен для того, чтобы не крашить программу, при указании неверного файла
         os.system('cls')
         menu_output()
-        title = input("Введите название файла: ")
+        title = input(f"{note}Введите название файла: ")
         if title == "contacts.json":
             check = 1
             with open(title, "r", encoding='utf-8') as file:
@@ -47,7 +48,7 @@ def file_open():
                 return title, data, len(data)
 
         else:
-            print("Неверное имя файла")
+            note = "Неверное имя файла!\n"
 
 
 def file_save(file_title, new_data):
